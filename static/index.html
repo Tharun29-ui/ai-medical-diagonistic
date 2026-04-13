@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Diagnosis Assistant</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
+
+    :root {
+      --blue: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --bg: #f3f7ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Sora", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #e0ecff 0%, #eef4ff 34%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 220px;
+      height: 220px;
+      background: #93c5fd;
+      top: -50px;
+      right: -40px;
+    }
+
+    body::after {
+      width: 180px;
+      height: 180px;
+      background: #bfdbfe;
+      bottom: 20px;
+      left: -60px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 28px;
+    }
+
+    .page-head {
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #cfe0ff;
+      background: linear-gradient(130deg, #ffffff 0%, #eff5ff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .head-grid {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      color: var(--blue-700);
+      font-size: 1.9rem;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .form-card {
+      position: sticky;
+      top: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      color: #0b265f;
+    }
+
+    .guide {
+      background: #eef4ff;
+      border: 1px solid #c7dcff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      color: #1e3a8a;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .guide b { color: #1d4ed8; }
+
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .btn {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-700) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .symptom-search { position: relative; }
+    .dropdown-table-panel {
+      position: absolute;
+      z-index: 20;
+      left: 0; right: 0;
+      top: 44px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .dropdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+      color: #334155;
+      background: #f8fbff;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .table-wrap {
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .symptom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .symptom-table thead th {
+      text-align: left;
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 7px 10px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .symptom-table tbody td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: middle;
+    }
+
+    .symptom-table tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    .table-add-btn {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .table-add-btn:hover {
+      background: #dbeafe;
+    }
+
+    .popular-row {
+      margin: 8px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .popular-chip {
+      border: 1px dashed #93c5fd;
+      color: #1e40af;
+      background: #f0f7ff;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+    .chip {
+      background: var(--blue-soft);
+      color: #1e3a8a;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      color: #1e3a8a;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .hidden { display: none; }
+
+    .result-block { margin-bottom: 16px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .diagnosis-hero {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(120deg, #eff6ff 0%, #ffffff 100%);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .diagnosis-hero .title {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .diagnosis-hero .disease {
+      margin: 4px 0 0;
+      font-size: 1.15rem;
+      color: #0b265f;
+      font-weight: 700;
+    }
+
+    .confidence-chip {
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #dbeafe;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+      transition: background 0.15s ease;
+    }
+
+    details[open] {
+      background: #f8fbff;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.82rem;
+      color: #0b1324;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    ul { padding-left: 18px; margin: 8px 0; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr; }
+      .form-card { position: static; }
+      .diagnosis-hero { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .wrap { max-width: none; }
+      .card { box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-head">
+      <div class="head-grid">
+        <div>
+          <h1>Medical Diagnosis Assistant</h1>
+          <p class="subtitle">AI-assisted screening tool for symptom-based disease prediction. Enter symptoms and get structured insights with explainable module outputs.</p>
+        </div>
+        <div class="pill">Classical AI Workflow</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card no-print form-card">
+        <div class="guide">
+          <b>How to use:</b><br>
+          1) Enter name, age, and gender.<br>
+          2) Type symptoms in the search box and click suggestions to add them.<br>
+          3) Add free-text description in your own words.<br>
+          4) Click <b>Submit Diagnosis</b> to get top diseases, tests, and treatment guidance.
+        </div>
+
+        <h3>Patient Details</h3>
+        <label for="name">Name</label>
+        <input id="name" placeholder="Enter patient name (example: Arun)" />
+
+        <label for="age">Age</label>
+        <input id="age" type="number" min="0" max="120" value="35" />
+
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="symptomSearch">Symptom Search</label>
+        <div class="symptom-search">
+          <input id="symptomSearch" placeholder="Type symptom name (example: fever)" autocomplete="off" />
+          <div id="symptomDropdown" class="dropdown-table-panel">
+            <div class="dropdown-head">
+              <span id="symptomCount">Options</span>
+              <span>Click Add to select</span>
+            </div>
+            <div class="table-wrap">
+              <table class="symptom-table">
+                <thead>
+                  <tr>
+                    <th>Symptom</th>
+                    <th style="width: 80px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="symptomTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-row" id="popularSymptoms"></div>
+
+        <div id="chips" class="chips"></div>
+        <div id="symptomHint" style="font-size:0.85rem;color:var(--muted);margin-top:-8px;margin-bottom:12px;">No symptoms selected yet.</div>
+
+        <label for="freeText">Describe your symptoms in your own words</label>
+        <textarea id="freeText" placeholder="Example: I have high fever with headache and body pain for 3 days."></textarea>
+
+        <button id="submitBtn" class="btn">Submit Diagnosis</button>
+      </section>
+
+      <section id="resultsCard" class="card hidden">
+        <p class="muted" style="margin-top:0;margin-bottom:14px;">Results below are AI-assisted and for educational use. Please consult a medical professional for confirmation.</p>
+
+        <div class="diagnosis-hero">
+          <div>
+            <p class="title">Most Likely Condition</p>
+            <p class="disease" id="primaryDisease">Not available</p>
+          </div>
+          <div class="confidence-chip" id="primaryConfidence">0.00% confidence</div>
+        </div>
+
+        <div class="result-block">
+          <h3>Top 3 Diseases</h3>
+          <div id="topDiseases"></div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-block card" style="padding:12px;box-shadow:none;">
+            <h3>Recommended Tests</h3>
+            <ul id="testList"></ul>
+          </div>
+
+          <div class="result-block card" style="padding:12px;box-shadow:none;">
+            <h3>Treatment Plan</h3>
+            <ul id="treatmentList"></ul>
+          </div>
+        </div>
+
+        <div class="result-block card" style="padding:12px;box-shadow:none;">
+          <h3>Health Stage</h3>
+          <span id="healthBadge" class="badge">UNKNOWN</span>
+          <div id="timeline" style="margin-top:8px;color:var(--muted);line-height:1.5;"></div>
+        </div>
+
+        <div class="result-block">
+          <h3>How this diagnosis was made</h3>
+          <div id="modulePanel"></div>
+        </div>
+
+        <div class="result-block no-print">
+          <button id="printBtn" class="btn">Print Report</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const symptomSearch = document.getElementById("symptomSearch");
+    const symptomDropdown = document.getElementById("symptomDropdown");
+    const symptomCount = document.getElementById("symptomCount");
+    const symptomTableBody = document.getElementById("symptomTableBody");
+    const popularSymptomsEl = document.getElementById("popularSymptoms");
+    const chips = document.getElementById("chips");
+    const submitBtn = document.getElementById("submitBtn");
+    const printBtn = document.getElementById("printBtn");
+    const resultsCard = document.getElementById("resultsCard");
+
+    const topDiseasesEl = document.getElementById("topDiseases");
+    const testListEl = document.getElementById("testList");
+    const treatmentListEl = document.getElementById("treatmentList");
+    const healthBadgeEl = document.getElementById("healthBadge");
+    const timelineEl = document.getElementById("timeline");
+    const modulePanelEl = document.getElementById("modulePanel");
+    const symptomHint = document.getElementById("symptomHint");
+    const primaryDiseaseEl = document.getElementById("primaryDisease");
+    const primaryConfidenceEl = document.getElementById("primaryConfidence");
+
+    let allSymptoms = [];
+    let selectedSymptoms = [];
+    const POPULAR_DEFAULTS = ["fever", "cough", "headache", "fatigue", "nausea", "joint_pain", "chills", "breathlessness"];
+    const FALLBACK_SYMPTOMS = [
+      "fever", "cough", "headache", "fatigue", "nausea", "vomiting", "chills", "sore_throat", "runny_nose",
+      "body_ache", "joint_pain", "muscle_pain", "breathlessness", "chest_pain", "wheezing", "abdominal_pain",
+      "burning_urination", "frequent_urination", "urgency", "diarrhea", "constipation", "dizziness", "weakness",
+      "loss_of_appetite", "night_sweats", "itching", "skin_rash", "pallor", "polyuria", "polydipsia"
+    ];
+
+    async function loadSymptoms() {
+      try {
+        const resp = await fetch("/api/symptoms");
+        if (!resp.ok) throw new Error("symptom api failed");
+        const data = await resp.json();
+        allSymptoms = Array.isArray(data) ? data : [];
+      } catch (err) {
+        allSymptoms = [...FALLBACK_SYMPTOMS];
+        symptomHint.textContent = "Using offline fallback symptom list (API not reachable).";
+      }
+
+      if (!allSymptoms.length) {
+        allSymptoms = [...FALLBACK_SYMPTOMS];
+      }
+
+      renderPopularSymptoms();
+      renderSymptomTable("");
+    }
+
+    function normalizeSymptomQuery(value) {
+      return (value || "").trim().toLowerCase().replace(/\s+/g, "_");
+    }
+
+    function addSymptom(symptom) {
+      if (!symptom || selectedSymptoms.includes(symptom)) return;
+      selectedSymptoms.push(symptom);
+      renderChips();
+      renderSymptomTable(symptomSearch.value || "");
+    }
+
+    function renderPopularSymptoms() {
+      const available = POPULAR_DEFAULTS.filter((s) => allSymptoms.includes(s));
+      popularSymptomsEl.innerHTML = available
+        .map((s) => `<button type="button" class="popular-chip" data-symptom="${s}">${s}</button>`)
+        .join("");
+
+      popularSymptomsEl.querySelectorAll(".popular-chip").forEach((btn) => {
+        btn.addEventListener("click", () => addSymptom(btn.dataset.symptom));
+      });
+    }
+
+    function renderSymptomTable(query) {
+      const q = normalizeSymptomQuery(query);
+      const filtered = allSymptoms
+        .filter((s) => !selectedSymptoms.includes(s))
+        .filter((s) => {
+          if (!q) return true;
+          const token = s.toLowerCase();
+          const spaced = token.replace(/_/g, " ");
+          const qSpaced = q.replace(/_/g, " ");
+          return token.includes(q) || spaced.includes(qSpaced);
+        })
+        .slice(0, 25);
+
+      symptomTableBody.innerHTML = filtered
+        .map((s) => `
+          <tr>
+            <td>${s}</td>
+            <td><button type="button" class="table-add-btn" data-symptom="${s}">Add</button></td>
+          </tr>
+        `)
+        .join("");
+
+      symptomTableBody.querySelectorAll(".table-add-btn").forEach((btn) => {
+        btn.addEventListener("click", () => addSymptom(btn.dataset.symptom));
+      });
+
+      symptomCount.textContent = `${filtered.length} option(s)`;
+      symptomDropdown.style.display = (filtered.length > 0 || q.length > 0) ? "block" : "none";
+
+      if (q && filtered.length === 0) {
+        symptomTableBody.innerHTML = `
+          <tr>
+            <td colspan="2" style="color:#64748b;">No matching symptom. Try broader text like "fever" or clear search.</td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderChips() {
+      chips.innerHTML = "";
+      selectedSymptoms.forEach((symptom) => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.innerHTML = `<span>${symptom}</span><button title="Remove">x</button>`;
+        chip.querySelector("button").onclick = () => {
+          selectedSymptoms = selectedSymptoms.filter((s) => s !== symptom);
+          renderChips();
+        };
+        chips.appendChild(chip);
+      });
+
+      if (selectedSymptoms.length === 0) {
+        symptomHint.textContent = "No symptoms selected yet.";
+      } else {
+        symptomHint.textContent = `${selectedSymptoms.length} symptom(s) selected.`;
+      }
+    }
+
+    function confidenceColor(v) {
+      if (v > 70) return "var(--green)";
+      if (v >= 40) return "var(--amber)";
+      return "var(--red)";
+    }
+
+    function renderResults(data) {
+      resultsCard.classList.remove("hidden");
+
+      const topDisease = (data.top_diseases || [])[0] || "Not available";
+      const topConfidence = Number(data.confidence_scores?.[topDisease] || 0);
+      primaryDiseaseEl.textContent = topDisease;
+      primaryConfidenceEl.textContent = `${topConfidence.toFixed(2)}% confidence`;
+
+      topDiseasesEl.innerHTML = "";
+      (data.top_diseases || []).slice(0, 3).forEach((disease) => {
+        const val = Number(data.confidence_scores?.[disease] || 0);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        const pct = Math.max(0, Math.min(100, val));
+        row.innerHTML = `
+          <div class="bar-label"><span>${disease}</span><span>${val.toFixed(2)}%</span></div>
+          <div class="bar"><div class="bar-fill" style="width:${pct}%;background:${confidenceColor(val)}"></div></div>
+        `;
+        topDiseasesEl.appendChild(row);
+      });
+
+      testListEl.innerHTML = "";
+      (data.recommended_tests || []).forEach((t) => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        testListEl.appendChild(li);
+      });
+
+      treatmentListEl.innerHTML = "";
+      (data.treatment_plan || []).forEach((t) => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        treatmentListEl.appendChild(li);
+      });
+
+      healthBadgeEl.textContent = data.health_stage || "UNKNOWN";
+      timelineEl.textContent = (data.health_stage_timeline || []).join(" -> ");
+
+      modulePanelEl.innerHTML = "";
+      const modules = data.module_outputs || {};
+      Object.keys(modules).forEach((key) => {
+        if (key === "astar") {
+          const astar = modules[key] || {};
+          if (!astar.final_diagnosis && Number(astar.score || 0) === 0) {
+            return;
+          }
+        }
+
+        const prettyName = key.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+        const details = document.createElement("details");
+        details.innerHTML = `<summary>${prettyName}</summary><pre>${JSON.stringify(modules[key], null, 2)}</pre>`;
+        modulePanelEl.appendChild(details);
+      });
+
+      if (!modulePanelEl.children.length) {
+        const note = document.createElement("div");
+        note.style.color = "var(--muted)";
+        note.textContent = "No detailed module output available for this case.";
+        modulePanelEl.appendChild(note);
+      }
+    }
+
+    async function submitDiagnosis() {
+      const payload = {
+        name: document.getElementById("name").value || "Anonymous",
+        age: Number(document.getElementById("age").value || 0),
+        gender: document.getElementById("gender").value,
+        free_text: document.getElementById("freeText").value,
+        selected_symptoms: selectedSymptoms,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Running AI modules...";
+      try {
+        const resp = await fetch("/api/diagnose", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) throw new Error("Failed to diagnose");
+        const data = await resp.json();
+        renderResults(data);
+      } catch (err) {
+        alert("Diagnosis failed. Please check inputs and try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Diagnosis";
+      }
+    }
+
+    symptomSearch.addEventListener("input", (e) => renderSymptomTable(e.target.value));
+    symptomSearch.addEventListener("focus", () => renderSymptomTable(symptomSearch.value || ""));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".symptom-search")) {
+        symptomDropdown.style.display = "none";
+      }
+    });
+    submitBtn.addEventListener("click", submitDiagnosis);
+    printBtn.addEventListener("click", () => window.print());
+
+    loadSymptoms();
+    renderChips();
+  </script>
+</body>
+</html>

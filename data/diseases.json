@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Malaria",
+    "symptoms": ["fever", "chills", "sweating", "headache", "nausea", "vomiting", "fatigue", "muscle_pain"],
+    "description": "A mosquito-borne parasitic infection causing recurrent fever, chills, and systemic weakness.",
+    "tests": ["Peripheral blood smear", "Rapid diagnostic test", "Complete blood count"],
+    "treatments": ["Artemisinin-based combination therapy", "Antipyretics", "Oral hydration", "Rest"],
+    "severity": "moderate",
+    "precautions": ["Use mosquito nets", "Apply insect repellent", "Avoid stagnant water", "Wear full-sleeve clothing"]
+  },
+  {
+    "name": "Dengue",
+    "symptoms": ["high_fever", "headache", "retro_orbital_pain", "joint_pain", "muscle_pain", "rash", "nausea", "fatigue"],
+    "description": "A viral mosquito-borne illness marked by high fever, severe body pain, and rash.",
+    "tests": ["NS1 antigen", "Dengue IgM/IgG", "Platelet count", "Hematocrit"],
+    "treatments": ["Fluid therapy", "Paracetamol", "Close monitoring", "Rest"],
+    "severity": "severe",
+    "precautions": ["Prevent mosquito bites", "Eliminate standing water", "Early hydration", "Avoid NSAIDs without advice"]
+  },
+  {
+    "name": "Typhoid",
+    "symptoms": ["prolonged_fever", "abdominal_pain", "headache", "loss_of_appetite", "weakness", "constipation", "diarrhea", "nausea"],
+    "description": "A bacterial systemic infection due to Salmonella Typhi, often with prolonged fever.",
+    "tests": ["Blood culture", "Widal test", "TyphiDot", "Complete blood count"],
+    "treatments": ["Appropriate antibiotics", "Hydration", "Nutritional support", "Rest"],
+    "severity": "moderate",
+    "precautions": ["Drink safe water", "Hand hygiene", "Eat well-cooked food", "Vaccination where indicated"]
+  },
+  {
+    "name": "Influenza",
+    "symptoms": ["fever", "cough", "sore_throat", "runny_nose", "fatigue", "body_ache", "headache", "chills"],
+    "description": "An acute viral respiratory infection with fever, cough, and body aches.",
+    "tests": ["Rapid influenza antigen", "RT-PCR influenza panel"],
+    "treatments": ["Oseltamivir in selected patients", "Hydration", "Rest", "Symptomatic care"],
+    "severity": "mild",
+    "precautions": ["Annual flu vaccine", "Mask in crowded places", "Hand hygiene", "Avoid close contact when ill"]
+  },
+  {
+    "name": "Pneumonia",
+    "symptoms": ["fever", "cough", "breathlessness", "chest_pain", "fatigue", "sputum", "chills"],
+    "description": "Infection of lung tissue causing cough, fever, and breathing difficulty.",
+    "tests": ["Chest X-ray", "Sputum culture", "CBC", "Pulse oximetry"],
+    "treatments": ["Antibiotics if bacterial", "Oxygen support", "Hydration", "Rest"],
+    "severity": "severe",
+    "precautions": ["Pneumococcal vaccination", "Smoking cessation", "Early treatment of respiratory infections"]
+  },
+  {
+    "name": "Tuberculosis",
+    "symptoms": ["chronic_cough", "weight_loss", "night_sweats", "fever", "fatigue", "loss_of_appetite", "chest_pain", "hemoptysis"],
+    "description": "A chronic mycobacterial infection, usually pulmonary, with prolonged cough and weight loss.",
+    "tests": ["Sputum AFB", "GeneXpert", "Chest X-ray", "ESR"],
+    "treatments": ["Anti-tubercular therapy", "Nutritional support", "Treatment adherence counseling"],
+    "severity": "severe",
+    "precautions": ["Screen close contacts", "Ensure ventilation", "Use masks", "Complete full treatment course"]
+  },
+  {
+    "name": "Diabetes",
+    "symptoms": ["polyuria", "polydipsia", "polyphagia", "weight_loss", "fatigue", "blurred_vision", "slow_wound_healing"],
+    "description": "A metabolic disorder with persistent hyperglycemia due to insulin dysfunction.",
+    "tests": ["Fasting blood glucose", "HbA1c", "Postprandial glucose"],
+    "treatments": ["Diet modification", "Exercise", "Oral antidiabetics or insulin", "Regular monitoring"],
+    "severity": "moderate",
+    "precautions": ["Routine glucose checks", "Foot care", "Weight management", "Medication adherence"]
+  },
+  {
+    "name": "Hypertension",
+    "symptoms": ["headache", "dizziness", "blurred_vision", "chest_discomfort", "fatigue", "nosebleed"],
+    "description": "Persistently elevated blood pressure that may remain asymptomatic for years.",
+    "tests": ["Blood pressure monitoring", "Renal function tests", "ECG", "Lipid profile"],
+    "treatments": ["Salt restriction", "Regular exercise", "Antihypertensives", "Stress management"],
+    "severity": "moderate",
+    "precautions": ["Reduce salt intake", "Stop smoking", "Limit alcohol", "Regular BP follow-up"]
+  },
+  {
+    "name": "Migraine",
+    "symptoms": ["unilateral_headache", "photophobia", "phonophobia", "nausea", "vomiting", "visual_aura", "fatigue"],
+    "description": "A recurrent neurovascular headache disorder often associated with light and sound sensitivity.",
+    "tests": ["Clinical evaluation", "Neurological examination", "MRI if red flags present"],
+    "treatments": ["NSAIDs or triptans", "Hydration", "Trigger avoidance", "Preventive therapy"],
+    "severity": "mild",
+    "precautions": ["Maintain sleep schedule", "Avoid trigger foods", "Stress reduction", "Regular hydration"]
+  },
+  {
+    "name": "Jaundice",
+    "symptoms": ["yellow_eyes", "yellow_skin", "dark_urine", "fatigue", "loss_of_appetite", "nausea", "abdominal_pain"],
+    "description": "Clinical yellow discoloration due to elevated bilirubin from liver or biliary dysfunction.",
+    "tests": ["Liver function test", "Serum bilirubin", "Ultrasound abdomen"],
+    "treatments": ["Treat underlying cause", "Hydration", "Nutritional support", "Avoid hepatotoxic drugs"],
+    "severity": "moderate",
+    "precautions": ["Avoid alcohol", "Safe food and water", "Timely liver checkups"]
+  },
+  {
+    "name": "Chickenpox",
+    "symptoms": ["fever", "itchy_rash", "blisters", "fatigue", "loss_of_appetite", "headache"],
+    "description": "A varicella-zoster viral infection with characteristic itchy vesicular rash.",
+    "tests": ["Clinical diagnosis", "Varicella PCR when needed"],
+    "treatments": ["Calamine lotion", "Antihistamines", "Hydration", "Antivirals for high-risk cases"],
+    "severity": "mild",
+    "precautions": ["Isolate until lesions crust", "Maintain hygiene", "Avoid scratching", "Vaccination"]
+  },
+  {
+    "name": "COVID-19",
+    "symptoms": ["fever", "dry_cough", "fatigue", "loss_of_smell", "loss_of_taste", "sore_throat", "breathlessness", "body_ache"],
+    "description": "A viral respiratory disease caused by SARS-CoV-2 with variable severity.",
+    "tests": ["RT-PCR", "Rapid antigen test", "Chest imaging if needed", "CRP"],
+    "treatments": ["Supportive care", "Antivirals in selected patients", "Oxygen therapy when indicated", "Monitoring"],
+    "severity": "severe",
+    "precautions": ["Mask use", "Hand hygiene", "Vaccination", "Isolation when symptomatic"]
+  },
+  {
+    "name": "Common Cold",
+    "symptoms": ["runny_nose", "sneezing", "sore_throat", "mild_cough", "nasal_congestion", "low_grade_fever", "headache"],
+    "description": "A mild upper respiratory viral infection with sneezing and nasal symptoms.",
+    "tests": ["Clinical diagnosis"],
+    "treatments": ["Steam inhalation", "Hydration", "Rest", "Symptomatic relief"],
+    "severity": "mild",
+    "precautions": ["Hand hygiene", "Avoid close contact", "Adequate rest"]
+  },
+  {
+    "name": "UTI",
+    "symptoms": ["burning_urination", "frequent_urination", "lower_abdominal_pain", "fever", "cloudy_urine", "urgency"],
+    "description": "Urinary tract infection commonly causing dysuria, frequency, and lower abdominal discomfort.",
+    "tests": ["Urine routine", "Urine culture", "CBC"],
+    "treatments": ["Antibiotics", "Hydration", "Urinary alkalizers"],
+    "severity": "moderate",
+    "precautions": ["Drink enough water", "Maintain personal hygiene", "Do not hold urine for long"]
+  },
+  {
+    "name": "Asthma",
+    "symptoms": ["wheezing", "breathlessness", "chest_tightness", "night_cough", "fatigue", "triggered_cough"],
+    "description": "A chronic inflammatory airway disorder with variable airflow obstruction and wheeze.",
+    "tests": ["Spirometry", "Peak flow monitoring", "Allergy assessment"],
+    "treatments": ["Inhaled bronchodilators", "Inhaled corticosteroids", "Trigger control"],
+    "severity": "moderate",
+    "precautions": ["Avoid smoke and allergens", "Carry rescue inhaler", "Adhere to inhaler technique"]
+  },
+  {
+    "name": "Arthritis",
+    "symptoms": ["joint_pain", "joint_swelling", "morning_stiffness", "reduced_joint_motion", "fatigue"],
+    "description": "Inflammatory or degenerative joint disease causing pain and restricted movement.",
+    "tests": ["ESR/CRP", "Rheumatoid factor", "X-ray joints"],
+    "treatments": ["NSAIDs", "Physiotherapy", "Disease-modifying drugs where needed", "Weight control"],
+    "severity": "moderate",
+    "precautions": ["Joint-friendly exercise", "Weight management", "Posture care"]
+  },
+  {
+    "name": "Gastritis",
+    "symptoms": ["epigastric_pain", "bloating", "nausea", "vomiting", "heartburn", "loss_of_appetite"],
+    "description": "Inflammation of gastric mucosa leading to upper abdominal discomfort and acidity.",
+    "tests": ["Clinical evaluation", "H. pylori test", "Upper GI endoscopy"],
+    "treatments": ["Proton pump inhibitors", "Antacids", "Diet modification", "H. pylori eradication if positive"],
+    "severity": "mild",
+    "precautions": ["Avoid spicy food", "Limit alcohol", "Regular meals", "Avoid unnecessary NSAIDs"]
+  },
+  {
+    "name": "Anemia",
+    "symptoms": ["fatigue", "pallor", "shortness_of_breath", "dizziness", "palpitations", "weakness", "headache"],
+    "description": "Reduced oxygen-carrying capacity of blood, commonly due to low hemoglobin.",
+    "tests": ["Complete blood count", "Peripheral smear", "Serum ferritin", "Vitamin B12"],
+    "treatments": ["Iron/folate/B12 supplementation", "Treat cause", "Dietary correction"],
+    "severity": "moderate",
+    "precautions": ["Iron-rich diet", "Regular health checks", "Treat chronic blood loss"]
+  },
+  {
+    "name": "Hepatitis B",
+    "symptoms": ["fatigue", "jaundice", "dark_urine", "abdominal_pain", "nausea", "loss_of_appetite", "joint_pain"],
+    "description": "A viral liver infection that can cause acute or chronic hepatitis.",
+    "tests": ["HBsAg", "HBV DNA", "Liver function tests", "Ultrasound liver"],
+    "treatments": ["Antiviral therapy when indicated", "Liver monitoring", "Rest", "Nutritional support"],
+    "severity": "severe",
+    "precautions": ["Vaccination", "Safe injection practices", "Screen blood products", "Avoid alcohol"]
+  },
+  {
+    "name": "Fungal Infection",
+    "symptoms": ["itching", "skin_rash", "redness", "scaling", "burning_sensation", "discoloration"],
+    "description": "Superficial fungal skin infection causing itching, rash, and scaling lesions.",
+    "tests": ["KOH mount", "Fungal culture", "Dermatology examination"],
+    "treatments": ["Topical antifungals", "Oral antifungals for extensive disease", "Skin hygiene"],
+    "severity": "mild",
+    "precautions": ["Keep skin dry", "Do not share towels", "Wear breathable clothing"]
+  }
+]

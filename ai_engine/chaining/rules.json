@@ -1,0 +1,81 @@
+[
+  {"if": ["fever", "chills", "sweating"], "then": "Malaria", "confidence": 0.89},
+  {"if": ["fever", "headache", "nausea", "chills"], "then": "Malaria", "confidence": 0.87},
+  {"if": ["muscle_pain", "vomiting", "fatigue"], "then": "Malaria", "confidence": 0.73},
+
+  {"if": ["high_fever", "headache", "joint_pain"], "then": "Dengue", "confidence": 0.9},
+  {"if": ["retro_orbital_pain", "rash", "muscle_pain"], "then": "Dengue", "confidence": 0.84},
+  {"if": ["high_fever", "nausea", "fatigue"], "then": "Dengue", "confidence": 0.78},
+
+  {"if": ["prolonged_fever", "abdominal_pain", "loss_of_appetite"], "then": "Typhoid", "confidence": 0.88},
+  {"if": ["prolonged_fever", "constipation", "weakness"], "then": "Typhoid", "confidence": 0.8},
+  {"if": ["diarrhea", "headache", "nausea"], "then": "Typhoid", "confidence": 0.74},
+
+  {"if": ["fever", "cough", "sore_throat"], "then": "Influenza", "confidence": 0.86},
+  {"if": ["runny_nose", "body_ache", "fatigue"], "then": "Influenza", "confidence": 0.8},
+  {"if": ["chills", "headache", "cough"], "then": "Influenza", "confidence": 0.76},
+
+  {"if": ["fever", "cough", "breathlessness"], "then": "Pneumonia", "confidence": 0.9},
+  {"if": ["chest_pain", "sputum", "fever"], "then": "Pneumonia", "confidence": 0.86},
+  {"if": ["chills", "fatigue", "cough"], "then": "Pneumonia", "confidence": 0.77},
+
+  {"if": ["chronic_cough", "weight_loss", "night_sweats"], "then": "Tuberculosis", "confidence": 0.93},
+  {"if": ["fever", "loss_of_appetite", "chest_pain"], "then": "Tuberculosis", "confidence": 0.79},
+  {"if": ["hemoptysis", "fatigue", "weight_loss"], "then": "Tuberculosis", "confidence": 0.9},
+
+  {"if": ["polyuria", "polydipsia", "polyphagia"], "then": "Diabetes", "confidence": 0.92},
+  {"if": ["fatigue", "blurred_vision", "weight_loss"], "then": "Diabetes", "confidence": 0.83},
+  {"if": ["slow_wound_healing", "polyuria", "fatigue"], "then": "Diabetes", "confidence": 0.82},
+
+  {"if": ["headache", "dizziness", "blurred_vision"], "then": "Hypertension", "confidence": 0.84},
+  {"if": ["nosebleed", "chest_discomfort", "headache"], "then": "Hypertension", "confidence": 0.78},
+  {"if": ["fatigue", "dizziness", "chest_discomfort"], "then": "Hypertension", "confidence": 0.72},
+
+  {"if": ["unilateral_headache", "photophobia", "phonophobia"], "then": "Migraine", "confidence": 0.91},
+  {"if": ["visual_aura", "nausea", "vomiting"], "then": "Migraine", "confidence": 0.85},
+  {"if": ["unilateral_headache", "fatigue", "nausea"], "then": "Migraine", "confidence": 0.76},
+
+  {"if": ["yellow_eyes", "yellow_skin", "dark_urine"], "then": "Jaundice", "confidence": 0.9},
+  {"if": ["fatigue", "loss_of_appetite", "abdominal_pain"], "then": "Jaundice", "confidence": 0.75},
+  {"if": ["nausea", "dark_urine", "yellow_skin"], "then": "Jaundice", "confidence": 0.82},
+
+  {"if": ["fever", "itchy_rash", "blisters"], "then": "Chickenpox", "confidence": 0.91},
+  {"if": ["fatigue", "loss_of_appetite", "itchy_rash"], "then": "Chickenpox", "confidence": 0.78},
+  {"if": ["headache", "blisters", "fever"], "then": "Chickenpox", "confidence": 0.81},
+
+  {"if": ["fever", "dry_cough", "loss_of_smell"], "then": "COVID-19", "confidence": 0.92},
+  {"if": ["loss_of_taste", "fatigue", "sore_throat"], "then": "COVID-19", "confidence": 0.86},
+  {"if": ["breathlessness", "dry_cough", "body_ache"], "then": "COVID-19", "confidence": 0.84},
+
+  {"if": ["runny_nose", "sneezing", "sore_throat"], "then": "Common Cold", "confidence": 0.89},
+  {"if": ["mild_cough", "nasal_congestion", "low_grade_fever"], "then": "Common Cold", "confidence": 0.8},
+  {"if": ["runny_nose", "headache", "sneezing"], "then": "Common Cold", "confidence": 0.77},
+
+  {"if": ["burning_urination", "frequent_urination", "urgency"], "then": "UTI", "confidence": 0.9},
+  {"if": ["lower_abdominal_pain", "fever", "cloudy_urine"], "then": "UTI", "confidence": 0.84},
+  {"if": ["burning_urination", "fever", "urgency"], "then": "UTI", "confidence": 0.83},
+
+  {"if": ["wheezing", "breathlessness", "chest_tightness"], "then": "Asthma", "confidence": 0.91},
+  {"if": ["night_cough", "triggered_cough", "wheezing"], "then": "Asthma", "confidence": 0.86},
+  {"if": ["breathlessness", "fatigue", "night_cough"], "then": "Asthma", "confidence": 0.77},
+
+  {"if": ["joint_pain", "joint_swelling", "morning_stiffness"], "then": "Arthritis", "confidence": 0.9},
+  {"if": ["reduced_joint_motion", "fatigue", "joint_pain"], "then": "Arthritis", "confidence": 0.8},
+  {"if": ["morning_stiffness", "joint_pain", "fatigue"], "then": "Arthritis", "confidence": 0.79},
+
+  {"if": ["epigastric_pain", "bloating", "heartburn"], "then": "Gastritis", "confidence": 0.88},
+  {"if": ["nausea", "vomiting", "loss_of_appetite"], "then": "Gastritis", "confidence": 0.75},
+  {"if": ["epigastric_pain", "nausea", "heartburn"], "then": "Gastritis", "confidence": 0.83},
+
+  {"if": ["fatigue", "pallor", "dizziness"], "then": "Anemia", "confidence": 0.88},
+  {"if": ["shortness_of_breath", "palpitations", "weakness"], "then": "Anemia", "confidence": 0.84},
+  {"if": ["headache", "pallor", "fatigue"], "then": "Anemia", "confidence": 0.8},
+
+  {"if": ["jaundice", "dark_urine", "fatigue"], "then": "Hepatitis B", "confidence": 0.9},
+  {"if": ["abdominal_pain", "nausea", "loss_of_appetite"], "then": "Hepatitis B", "confidence": 0.76},
+  {"if": ["joint_pain", "jaundice", "fatigue"], "then": "Hepatitis B", "confidence": 0.83},
+
+  {"if": ["itching", "skin_rash", "scaling"], "then": "Fungal Infection", "confidence": 0.9},
+  {"if": ["redness", "burning_sensation", "discoloration"], "then": "Fungal Infection", "confidence": 0.82},
+  {"if": ["itching", "redness", "scaling"], "then": "Fungal Infection", "confidence": 0.84}
+]

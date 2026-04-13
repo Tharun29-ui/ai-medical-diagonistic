@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+.venv311/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Data backups
+*.bak
+*.tmp
+
+# Flask
+instance/
+.webassets-cache
+
+# Large files
+*.csv
+*.bak
+data/Final_Augmented_dataset_Diseases_and_Symptoms.csv
